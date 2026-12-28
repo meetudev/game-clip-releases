@@ -1,3 +1,9 @@
+<p>
+  <img src="assets/icon.svg" width="64" height="64" alt="game-clip icon">
+  &nbsp;
+  <img src="assets/icon-editor.svg" width="64" height="64" alt="game-clip Editor icon">
+</p>
+
 # game-clip
 
 **game-clip** is a lightweight, 100% local Windows game clipper and clip editor built for NVIDIA GPUs. Keep your recent gameplay ready to save with a single hotkey, record longer sessions, and trim, crop, mix audio, and export clips right inside the app — with no accounts, no cloud uploads, and no background bloat.
