@@ -6,46 +6,157 @@
 
 # game-clip
 
-**game-clip** is a lightweight, 100% local Windows game clipper and clip editor built for NVIDIA GPUs. Keep your recent gameplay ready to save with a single hotkey, record longer sessions, and trim, crop, mix audio, and export clips right inside the app — with no accounts, no cloud uploads, and no background bloat.
+**Save the last few minutes of your game with one hotkey, then trim and share the good part.**
 
-> **Private test build:** Recording, trimming, cropping, and exporting require an invite license key from the developer. Without a key, you can still open the clip editor in view-only mode to watch your local clips.
+game-clip is a Windows 10 and 11 app for NVIDIA graphics cards. It has a built-in editor, needs
+no account, and keeps your clips on your PC.
 
-## Features
+> **Private test build:** recording, editing and exporting need an invite key from the developer.
+> Without a key, you can still watch your clips in the editor.
 
-- **Instant replay (`Alt+F8`):** Always ready to save your last few minutes of gameplay (2 minutes by default, adjustable from 30 seconds to 5 minutes) while keeping memory usage low.
-- **Manual recording (`Alt+F7`):** Start and stop longer recordings without interrupting your instant replay buffer.
-- **Built-in clip editor:** Browse your clips folder, scrub smoothly on the GPU, trim with a filmstrip timeline, crop (freeform or aspect-ratio presets), rotate to any angle, undo/redo edits, view full screen, and export straight to a new MP4.
-- **Multi-track audio:** Every clip saves a ready-to-watch **Main mix** plus separate **Desktop** and **Microphone** tracks — with opt-in separate tracks per app (like your game, Discord, or music) and support for extra audio devices or external mixers. Preview and adjust each track's volume in the editor before exporting.
-- **Automatic game folders:** Sorts saved clips into folders by game (for example, `Videos\game-clip\VALORANT\`) automatically and locally, without scanning your game libraries.
-- **HDR & modern format support:** Optional 10-bit HDR10 recording when Windows HDR is enabled, plus playback and export support for MP4, M4V, MOV, MKV, and WebM (including keeping HDR or converting HDR clips to SDR for sharing).
-- **Quiet, native Windows tray app:** Sits cleanly in your taskbar notification area with quick tray controls, sound/notification feedback, customizable hotkeys, and a built-in Settings window.
-- **100% local & private:** Everything stays on your PC — no account, no telemetry, and an offline license check that never phones home.
+[Download](#download) · [Getting started](#getting-started) · [Privacy](#privacy) ·
+[Troubleshooting](#if-something-goes-wrong) · [Support](#support)
+
+## What it does
+
+- **Instant replay:** press **Alt+F8** to save the last 2 minutes. You can change this to anything
+  from 30 seconds to 5 minutes.
+- **Longer recordings:** press **Alt+F7** to start and stop. Instant replay keeps working.
+- **Built-in editor:** trim, crop, rotate and export to a new MP4. Your original isn't changed.
+- **Separate sound tracks:** adjust your mic and PC sound after recording. You can also turn on
+  separate tracks for apps such as your game, Discord or music.
+- **Game folders:** clips are sorted into a folder for each game.
+- **HDR (optional):** record in HDR on supported graphics cards, then keep it or convert to SDR.
+- **Opens other videos:** MP4, M4V, MOV, MKV and WebM. Some formats, such as VP9, play but can't be
+  exported yet.
 
 ## Download
 
-Download the latest Windows installer (`gameclip-vX.Y.Z-windows-x64-setup.exe`) and its matching `.sha256` checksum from the [**Releases**](https://github.com/meetudev/game-clip-releases/releases) page.
+**You need:**
 
-- **Requirements:** Windows 11 and an NVIDIA GPU (driver 551.76 or newer). No Visual C++ Redistributable is required.
-- **Upgrades & uninstalling:** Upgrades always preserve your clips, settings, and saved license key. Uninstalling never deletes your saved clips.
-- **Verify your download:** Confirm the installer's SHA-256 hash matches the `.sha256` file from the same release:
-  ```powershell
-  Get-FileHash .\gameclip-vX.Y.Z-windows-x64-setup.exe -Algorithm SHA256
-  ```
-- **Windows SmartScreen:** Test builds are not code-signed yet, so Windows SmartScreen may show an unrecognized-app reputation prompt (*"Windows protected your PC"*). If Microsoft Defender or another antivirus flags a specific build with a named malware detection instead, do **not** override it — stop and report the exact detection name privately under [Support](#support).
+- **Windows 11** (recommended), or **Windows 10 version 1903 or newer**. To check yours, press
+  **Win+R** and type `winver`.
+- An **NVIDIA graphics card** with driver 551.76 or newer.
 
-## Getting Started
+**On Windows 10,** separate tracks for each app may be silent or unreliable. Main mix, Desktop audio
+and Microphone don't depend on that feature.
 
-1. Run the installer and launch **game-clip** from the Start Menu.
-2. Paste your invite license key into the activation window (your PC code is shown there if you need a PC-bound key).
-3. Right-click the tray icon and choose **Start clipping** (clipping starts off by default; you can enable auto-start in **Settings**).
-4. Press **`Alt+F8`** to save a replay clip, **`Alt+F7`** to start/stop a manual recording, or left-click the tray icon to open your clips folder.
+**On Windows N or KN editions,** install Microsoft's free Media Feature Pack first. The installer
+tells you if it's missing.
 
-## License
+1. Open [**Releases**](https://github.com/meetudev/game-clip-releases/releases) and pick the newest
+   version.
+2. Under **Assets**, download the file ending in `-setup.exe`. Ignore the "Source code" files; they
+   don't contain the app.
+3. Run it.
 
-Test builds are distributed under the terms in `TESTING-LICENSE.txt` (installed alongside the app with `Inter-LICENSE.txt` and `THIRD-PARTY-NOTICES.txt`). Do not re-upload or redistribute the installer, and do not share your license key.
+**"Windows protected your PC"?** Test builds aren't code-signed yet, so Windows may not recognize
+them. If you downloaded the installer from this page, choose **More info → Run anyway**.
+
+**If your antivirus names a specific threat, stop.** Don't override it. Send the exact name to the
+developer.
+
+<details>
+<summary>Check your download (optional)</summary>
+
+Open PowerShell in your downloads folder and run this with the real file name:
+
+```powershell
+Get-FileHash .\gameclip-vX.Y.Z-windows-x64-setup.exe -Algorithm SHA256
+```
+
+The result should match the `.sha256` file from the same release. Capital letters don't matter.
+
+</details>
+
+## Getting started
+
+1. Open **game-clip** from the Start menu and paste in your invite key.
+2. Find its icon near the clock. It may be hidden under **^**.
+3. Right-click the icon and choose **Start clipping**. It's off until you do this, but you can make
+   it start automatically in **Settings**.
+4. Play, then press **Alt+F8** when something good happens.
+
+The icon is **grey** when off, **orange** when clipping and **red** during a longer recording.
+Left-click it to open your clips folder, normally `Videos\game-clip`.
+
+**Save before you stop:** stopping clipping clears any replay you haven't saved.
+
+## Editing and sound
+
+Right-click the tray icon and choose **Open editor**, or open **game-clip Editor** from the Start
+menu.
+
+| Key | Action |
+|---|---|
+| Space | Play or pause |
+| ← / → | Move one frame (hold Shift for one second) |
+| I / O | Set the start or end |
+| C | Crop and rotate |
+| F | Full screen |
+| Ctrl+Z / Ctrl+Y | Undo or redo |
+| Ctrl+S | Export |
+
+**Main mix** is the finished soundtrack, with your PC sound and mic together. To leave something
+out, such as Discord or music:
+
+1. Before recording, turn on **Separate app tracks** in **Settings → Capture → Audio** (works best on
+   Windows 11).
+2. In the editor's **Sound** panel, turn off **Main mix** and **Desktop audio**.
+3. Turn on only the tracks you want.
+
+Turning off just the Discord track won't remove Discord from Main mix.
+
+## Privacy
+
+- **Your main screen is recorded, not just your game.** While clipping is on, clips can include
+  notifications, chats and anything you switch to.
+- **Your PC sound and mic are recorded by default,** including voice calls. You can turn the mic off
+  in **Settings → Capture → Audio**.
+- **Nothing is uploaded.** There is no account or telemetry, and key checks work offline.
+- **Game folders work on your PC.** game-clip looks at the app in front to name the folder. It
+  doesn't scan your game libraries.
+
+Stop clipping before doing anything you don't want recorded.
+
+## Your invite key
+
+- See its end date in **Settings → License**.
+- You'll get reminders 3 days and 1 day before it ends.
+- When it ends, recording, editing and exporting stop. Your clips stay on your PC, and you can still
+  watch them.
+- If you're asked for your **PC code**, it's in the activation window and in **Settings → License**.
+
+## Updating and uninstalling
+
+- **Update:** run the newer installer. Your clips, settings and key are kept.
+- **Uninstall:** use **Windows Settings → Apps → Installed apps**. Your clips are never deleted, and
+  you can choose whether to remove your settings, logs and key.
+
+## If something goes wrong
+
+- **A hotkey does nothing:** check that the icon is orange. Another app may also be using that key;
+  you can change it in **Settings**.
+- **Clips are black or the cursor is missing:** open **Settings → Capture → Video → Cursor missing or
+  clips black?** The usual fixes are unticking Windows' **Disable fullscreen optimizations** for that
+  game, or switching the game to borderless mode.
+- **An HDR clip looks washed out:** in **Export options**, choose **Convert to SDR**.
+- **A clip won't play somewhere else:** in **Export options**, set the video codec to **H.264**.
+- **A save is taking a while:** let it finish. Force-closing game-clip can lose the clip.
 
 ## Support
 
-Issues are disabled on this repository to keep tester logs, Windows file paths, license keys, and PC codes private.
+Message the developer on Discord, or use your invite channel. Please include:
 
-Please send bug reports, feedback, and log files (`%LOCALAPPDATA%\game-clip\logs`) directly to the developer via Discord DM (or your invite channel).
+- what you were doing and what happened
+- the game, and your graphics card
+- your version, from **Settings → About → Copy**
+- logs, if asked: right-click the tray icon to open them, or go to `%LOCALAPPDATA%\game-clip\logs`
+
+Send logs, PC codes and keys **privately**. Logs can include file paths and your Windows username.
+That's also why Issues are turned off here.
+
+## License
+
+Test builds are covered by `TESTING-LICENSE.txt`, which is installed with the app. Please don't
+re-upload the installer or share your key. Send people a link to this page instead.
