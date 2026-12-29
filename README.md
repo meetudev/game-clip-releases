@@ -163,10 +163,10 @@ Stop clipping before doing anything you don't want recorded.
 
 Message the developer on Discord, or use your invite channel. Please include:
 
-- what you were doing and what happened
-- the game, and your graphics card
-- your version, from **Settings → About → Copy**
-- logs, if asked: right-click the tray icon to open them, or go to `%LOCALAPPDATA%\game-clip\logs`
+- What you were doing and what happened
+- The game, and your graphics card
+- Your version, from **Settings → About → Copy**
+- Logs, if asked: right-click the tray icon to open them, or go to `%LOCALAPPDATA%\game-clip\logs`
 
 Send logs, PC codes and keys **privately**. Logs can include file paths and your Windows username.
 That's also why Issues are turned off here.
